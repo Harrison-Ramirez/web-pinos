@@ -3,42 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tu Negocio Local | Catálogo y Contacto</title>
+  <title>Pinos — Pines al Detal y al Mayoreo | Tunja y Colombia</title>
   <meta
     name="description"
-    content="Catálogo digital y contacto directo por WhatsApp. Descubre nuestros productos, servicios, horarios y ubicación."
+    content="Pinos: pines coleccionables al detal ($8.000) y al por mayor ($6.000 c/u desde 5 unidades surtidas). Envíos seguros desde Tunja a toda Colombia."
   />
 
-  <!-- Favicon por defecto (se reemplaza automáticamente si defines logos.favicon en config.js) -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2937'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23FAF8F5' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23C25934'/%3E%3C/svg%3E"
-  />
+  <!-- Favicon de marca -->
+  <link rel="icon" type="image/svg+xml" href="img/brand/logo.svg" />
 
-  <!-- Open Graph (Actualiza estos metadatos estáticos para cada cliente al publicar) -->
+  <!-- Open Graph (metadatos estáticos para WhatsApp, Facebook y redes) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CO" />
-  <meta property="og:site_name" content="Tu Negocio Local" />
-  <meta property="og:title" content="Tu Negocio Local | Catálogo y Contacto" />
+  <meta property="og:site_name" content="Pinos" />
+  <meta property="og:title" content="Pinos — Pines al Detal y al Mayoreo | Tunja y Colombia" />
   <meta
     property="og:description"
-    content="Catálogo digital y contacto directo por WhatsApp. Descubre nuestros productos, servicios, horarios y ubicación."
+    content="Tu estilo, en cada pin. Pines metálicos esmaltados al detal ($8.000) y al por mayor ($6.000 c/u desde 5 unidades). Envíos a toda Colombia desde Tunja."
   />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Tu Negocio Local | Catálogo y Contacto" />
+  <meta name="twitter:title" content="Pinos — Pines al Detal y al Mayoreo | Tunja y Colombia" />
   <meta
     name="twitter:description"
-    content="Catálogo digital y contacto directo por WhatsApp. Descubre nuestros productos, servicios, horarios y ubicación."
+    content="Tu estilo, en cada pin. Pines coleccionables al detal ($8.000) y al por mayor ($6.000 c/u desde 5 unidades). Envíos desde Tunja a toda Colombia."
   />
 
-  <!-- Google Fonts (si cambias --fuente-titulos o --fuente-cuerpo en styles.css, actualiza este enlace) -->
+  <!-- Google Fonts: Space Grotesk (500, 700) y Plus Jakarta Sans (400, 500, 600, 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
     rel="stylesheet"
   />
 
@@ -48,21 +44,21 @@
   <!-- ================= NAVBAR ================= -->
   <header class="navbar" id="inicio">
     <div class="container navbar__inner">
-      <a href="#inicio" class="brand" data-brand-link aria-label="Inicio">
+      <a href="#inicio" class="brand" data-brand-link aria-label="Pinos — Inicio">
         <span class="brand__logo-frame" data-logo-slot="principal">
-          <span class="brand__monogram" aria-hidden="true">TN</span>
+          <img src="img/brand/logo.svg" alt="Logo Pinos" class="brand__logo" />
         </span>
         <span class="brand__text">
-          <span class="brand__name" data-config="brand-name">TU NEGOCIO</span>
-          <span class="brand__tagline" data-config="brand-tagline">Calidad y atención cercana</span>
+          <span class="brand__name" data-config="brand-name">Pinos</span>
+          <span class="brand__tagline" data-config="brand-tagline">Tu estilo, en cada pin.</span>
         </span>
       </a>
 
       <nav class="nav" id="main-nav" aria-label="Navegación principal">
         <ul class="nav__list">
           <li><a href="#catalogo" class="nav__link">Catálogo</a></li>
-          <li><a href="#nosotros" class="nav__link">Nosotros</a></li>
-          <li><a href="#ubicacion" class="nav__link">Ubicación</a></li>
+          <li><a href="#nosotros" class="nav__link">Mayoreo</a></li>
+          <li><a href="#ubicacion" class="nav__link">Envíos</a></li>
         </ul>
         <a
           href="#"
@@ -78,42 +74,60 @@
         </a>
       </nav>
 
-      <button
-        type="button"
-        class="nav-toggle"
-        id="nav-toggle"
-        aria-label="Abrir menú de navegación"
-        aria-expanded="false"
-        aria-controls="main-nav"
-      >
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-        <span class="nav-toggle__bar"></span>
-      </button>
+      <div class="navbar__actions">
+        <button
+          type="button"
+          class="cart-nav-btn"
+          id="cart-nav-btn"
+          data-open-cart
+          aria-label="Abrir carrito de compras"
+          aria-controls="cart-drawer"
+          aria-expanded="false"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12zM6 6 5 3H2m7 17a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+          </svg>
+          <span class="cart-nav-btn__label">Carrito</span>
+          <span class="cart-badge" data-cart-count aria-live="polite">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- ================= HERO SECTION ================= -->
+    <!-- ================= HERO SECTION (NEO-POP) ================= -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__pattern" aria-hidden="true"></div>
       <div class="container hero__grid">
         <div class="hero__content">
-          <p class="eyebrow">
+          <p class="eyebrow eyebrow--pill">
             <span class="eyebrow__dot" aria-hidden="true"></span>
-            <span data-config="hero-eyebrow">Bogotá, Colombia · Atención personalizada</span>
+            <span data-config="hero-eyebrow">Tunja, Boyacá · Envíos a toda Colombia</span>
           </p>
           <h1 class="hero__title" id="hero-title" data-config="hero-title">
-            Soluciones y productos locales pensados para ti.
+            Tu estilo, en cada pin coleccionable.
           </h1>
           <p class="hero__subtitle" data-config="hero-subtitle">
-            Descubre nuestro catálogo actualizado, conoce nuestra propuesta y cotiza en segundos directamente por WhatsApp.
+            Personaliza tus chaquetas, morrales y gorras con pines metálicos esmaltados. Lleva desde 1 unidad a $8.000 o arma tu combo surtido de 5 o más a $6.000 c/u.
           </p>
           <div class="hero__actions">
             <a href="#catalogo" class="btn btn--primary btn--lg">
-              <span data-config="hero-primary-btn">Explorar Catálogo</span>
+              <span data-config="hero-primary-btn">Ver Pines</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
               </svg>
             </a>
             <a
@@ -126,138 +140,91 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.13c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.63-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.54-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.08.98.3.15.51.23.58.35.08.13.08.73-.17 1.42z"/>
               </svg>
-              <span data-config="wa-btn-hero">Escribir por WhatsApp</span>
+              <span data-config="wa-btn-hero">Hablar por WhatsApp</span>
             </a>
           </div>
 
-          <dl class="hero__stats" id="hero-stats" aria-label="Indicadores del negocio">
+          <dl class="hero__stats" id="hero-stats" aria-label="Tarifas y cobertura de Pinos">
             <div class="hero__stat">
-              <dt>Experiencia</dt>
-              <dd>+10 años</dd>
+              <dt>Precio Detal</dt>
+              <dd>$8.000 c/u</dd>
             </div>
             <div class="hero__stat">
-              <dt>Calidad</dt>
-              <dd>Garantizada</dd>
+              <dt>Mayoreo (5+ uds)</dt>
+              <dd>$6.000 c/u</dd>
             </div>
             <div class="hero__stat">
               <dt>Cobertura</dt>
-              <dd>Local y nacional</dd>
+              <dd>Toda Colombia</dd>
             </div>
           </dl>
         </div>
 
-        <div class="hero__visual" aria-hidden="true">
+        <div class="hero__visual">
           <div class="hero-showcase">
-            <div class="hero-showcase__frame" id="hero-visual-frame">
-              <svg class="hero-showcase__art" viewBox="0 0 460 560" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="heroBrandBg" x1="0" y1="0" x2="460" y2="560" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="var(--hero-art-start)" />
-                    <stop offset="100%" stop-color="var(--hero-art-end)" />
-                  </linearGradient>
-                  <radialGradient id="heroHalo" cx="50%" cy="42%" r="48%">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32" />
-                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-                  </radialGradient>
-                </defs>
-                <rect width="460" height="560" rx="20" fill="url(#heroBrandBg)" />
-                <rect width="460" height="560" rx="20" fill="url(#heroHalo)" />
-                <!-- Líneas geométricas suaves -->
-                <g stroke="var(--accent)" stroke-opacity="0.22" stroke-width="1.15">
-                  <path d="M-20 120 C110 90, 320 150, 480 105" />
-                  <path d="M-20 170 C130 140, 310 200, 480 155" />
-                  <path d="M-20 400 C140 370, 310 435, 480 390" />
-                  <path d="M-20 455 C120 425, 325 485, 480 445" />
-                </g>
-                <!-- Marco arquitectónico -->
-                <path
-                  d="M72 486 V218 C72 130 143 60 230 60 C317 60 388 130 388 218 V486 Z"
-                  stroke="var(--accent)"
-                  stroke-opacity="0.55"
-                  stroke-width="1.5"
-                />
-                <path
-                  d="M90 468 V222 C90 146 153 82 230 82 C307 82 370 146 370 222 V468 Z"
-                  stroke="var(--hero-art-line)"
-                  stroke-opacity="0.26"
-                  stroke-width="1"
-                />
-                <!-- Composición editorial neutra (reemplazable vía logos.heroImagen en config.js) -->
-                <g transform="translate(130, 162)">
-                  <circle cx="100" cy="112" r="78" fill="var(--accent)" fill-opacity="0.14" stroke="var(--hero-art-line)" stroke-opacity="0.45" stroke-width="1.5" />
-                  <circle cx="100" cy="112" r="46" fill="var(--accent)" fill-opacity="0.22" stroke="var(--hero-art-line)" stroke-opacity="0.7" stroke-width="1.5" />
-                  <path d="M100 50 L114 98 L162 112 L114 126 L100 174 L86 126 L38 112 L86 98 Z" fill="var(--hero-art-line)" fill-opacity="0.16" stroke="var(--hero-art-line)" stroke-width="1.5" stroke-linejoin="round" />
-                  <rect x="34" y="218" width="132" height="14" rx="4" fill="var(--accent)" fill-opacity="0.26" stroke="var(--hero-art-line)" stroke-opacity="0.5" stroke-width="1.2" />
-                  <rect x="18" y="236" width="164" height="18" rx="4" fill="var(--accent)" fill-opacity="0.14" stroke="var(--hero-art-line)" stroke-opacity="0.35" stroke-width="1.2" />
-                </g>
-                <text
-                  x="230"
-                  y="116"
-                  text-anchor="middle"
-                  fill="var(--hero-art-line)"
-                  fill-opacity="0.72"
-                  font-size="10"
-                  letter-spacing="3.5"
-                  font-family="sans-serif"
-                  data-config="hero-art-seal"
-                >
-                  TU NEGOCIO · CATÁLOGO DIGITAL
-                </text>
-              </svg>
-            </div>
-
-            <div class="hero-showcase__badge">
-              <span class="hero-showcase__badge-label" data-config="hero-badge-label">Destacado del mes</span>
-              <strong class="hero-showcase__badge-title" data-config="hero-badge-title">Calidad local · Atención directa</strong>
+            <div class="hero-showcase__frame hero-pinboard" id="hero-visual-frame">
+              <div class="hero-pinboard__header">
+                <span class="hero-pinboard__tag">Colección Destacada</span>
+                <span class="hero-pinboard__brand-pill">
+                  <img src="img/brand/logo.svg" alt="" aria-hidden="true" />
+                  <span data-config="hero-art-seal">PINOS · TUNJA</span>
+                </span>
+              </div>
+              <div class="hero-pinboard__grid">
+                <a href="#catalogo" class="hero-pinboard__tile hero-pinboard__tile--a" aria-label="Ver Pin Snoopy Clásico Caminando">
+                  <img src="img/pines-Snoopy/pin-01.webp" alt="Pin Snoopy Clásico Caminando" loading="eager" />
+                </a>
+                <a href="#catalogo" class="hero-pinboard__tile hero-pinboard__tile--b" aria-label="Ver Pin Snoopy Aviador Lector">
+                  <img src="img/pines-Snoopy/pin-02.webp" alt="Pin Snoopy Aviador Lector" loading="eager" />
+                </a>
+                <a href="#catalogo" class="hero-pinboard__tile hero-pinboard__tile--c" aria-label="Ver Pin Snoopy y Woodstock Abrazo">
+                  <img src="img/pines-Snoopy/pin-03.webp" alt="Pin Snoopy y Woodstock Abrazo" loading="eager" />
+                </a>
+                <a href="#catalogo" class="hero-pinboard__tile hero-pinboard__tile--d" aria-label="Ver Pin Snoopy Baile Feliz">
+                  <img src="img/pines-Snoopy/pin-05.webp" alt="Pin Snoopy Baile Feliz" loading="eager" />
+                </a>
+              </div>
+              <div class="hero-showcase__badge">
+                <span class="hero-showcase__badge-label" data-config="hero-badge-label">Descuento automático</span>
+                <strong class="hero-showcase__badge-title" data-config="hero-badge-title">5+ pines surtidos a $6.000 c/u</strong>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= PROPUESTA DE VALOR ================= -->
-    <section class="section section--tinted" id="nosotros" aria-labelledby="valor-title">
-      <div class="container">
-        <div class="section__header section__header--centered">
-          <p class="eyebrow" data-config="pv-eyebrow">Por qué elegirnos</p>
-          <h2 class="section__title" id="valor-title" data-config="pv-title">
-            Compromiso real en cada producto y servicio
-          </h2>
-          <p class="section__desc" data-config="pv-desc">
-            Combinamos atención cercana, materiales confiables y procesos claros para ofrecerte una experiencia sin complicaciones.
-          </p>
-        </div>
-
-        <div class="pillars" id="pillars-grid">
-          <article class="pillar-card">
-            <div class="pillar-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3zm-2.8 9.2 2 2 4-4.2" />
-              </svg>
-            </div>
-            <h3 class="pillar-card__title">Calidad Seleccionada</h3>
-            <p class="pillar-card__text">
-              Trabajamos con estándares claros y cuidamos cada detalle para entregar productos confiables y duraderos.
-            </p>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- ================= CATÁLOGO INTERACTIVO ================= -->
-    <section class="section" id="catalogo" aria-labelledby="catalogo-title">
+    <section class="section section--catalog" id="catalogo" aria-labelledby="catalogo-title">
       <div class="container">
         <div class="catalog-head">
           <div class="section__header">
-            <p class="eyebrow" data-config="catalog-eyebrow">Catálogo Digital</p>
+            <p class="eyebrow" data-config="catalog-eyebrow">Catálogo Pinos</p>
             <h2 class="section__title" id="catalogo-title" data-config="catalog-title">
-              Nuestros Productos y Servicios
+              Explora Nuestros Pines
             </h2>
             <p class="section__desc" data-config="catalog-desc">
-              Explora las referencias disponibles por categoría. Toca cualquier tarjeta para ver su ficha completa o cotizar por WhatsApp.
+              Mezcla tus diseños favoritos en el carrito. El precio mayorista de $6.000 c/u se activa solo al sumar 5 unidades.
             </p>
           </div>
           <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+        </div>
+
+        <!-- Banner de tarifas Detal y Mayoreo (hidratado desde CONFIG_NEGOCIO.mayoreo) -->
+        <div class="wholesale-banner" id="wholesale-banner" role="note" aria-label="Tarifas detal y mayoreo">
+          <div class="wholesale-banner__main">
+            <span class="wholesale-banner__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01"/>
+              </svg>
+            </span>
+            <p class="wholesale-banner__text" id="wholesale-banner-text">
+              Detal: $8.000 c/u · Mayoreo (desde 5 unidades): $6.000 c/u
+            </p>
+          </div>
+          <button type="button" class="wholesale-banner__status" id="wholesale-banner-status" data-open-cart>
+            Pines surtidos aplican
+          </button>
         </div>
 
         <!-- Buscador en tiempo real y filtros de categoría -->
@@ -266,15 +233,15 @@
             <label for="catalog-search-input" class="sr-only">Buscar en el catálogo</label>
             <span class="catalog-search__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9" />
-                <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m20 20-3.8-3.8" />
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.8-3.8" />
               </svg>
             </span>
             <input
               type="search"
               id="catalog-search-input"
               class="catalog-search__input"
-              placeholder="Buscar producto, categoría o referencia..."
+              placeholder="Buscar pin, temática o referencia (ej. Snoopy, PIN-002)..."
               autocomplete="off"
               spellcheck="false"
             />
@@ -294,23 +261,40 @@
           <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filtrar catálogo por categoría"></div>
         </div>
 
-        <!-- Cuadrícula de productos renderizada desde productos.js -->
+        <!-- Cuadrícula de productos renderizada desde productos.js (4 col desktop / 2 col móvil) -->
         <div class="catalog-grid" id="catalog-grid"></div>
       </div>
     </section>
 
-    <!-- ================= UBICACIÓN Y CONTACTO ================= -->
-    <section class="section section--tinted" id="ubicacion" aria-labelledby="ubicacion-title">
+    <!-- ================= PROPUESTA DE VALOR ================= -->
+    <section class="section section--tinted" id="nosotros" aria-labelledby="valor-title">
+      <div class="container">
+        <div class="section__header section__header--centered">
+          <p class="eyebrow" data-config="pv-eyebrow">Por qué elegir Pinos</p>
+          <h2 class="section__title" id="valor-title" data-config="pv-title">
+            Pines con flow para coleccionar o emprender
+          </h2>
+          <p class="section__desc" data-config="pv-desc">
+            Diseños nítidos en metal esmaltado, descuento mayorista automático en tu carrito y atención directa 24/7 por WhatsApp.
+          </p>
+        </div>
+
+        <div class="pillars" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= ENVÍOS Y ATENCIÓN ================= -->
+    <section class="section" id="ubicacion" aria-labelledby="ubicacion-title">
       <div class="container">
         <div class="location-grid" id="location-grid">
           <div class="location-info">
             <div class="location-intro">
-              <p class="eyebrow" data-config="location-eyebrow">Visítanos o contáctanos</p>
+              <p class="eyebrow" data-config="location-eyebrow">Pedidos y cobertura</p>
               <h2 class="section__title" id="ubicacion-title" data-config="location-title">
-                Ubicación y Horarios
+                Envíos y Atención 24/7
               </h2>
               <p class="section__desc" data-config="location-desc">
-                Encuéntranos en nuestro punto de atención o escríbenos para coordinar tu pedido sin salir de casa.
+                Atendemos pedidos al detal y al por mayor desde Tunja hacia toda Colombia. Arma tu carrito o escríbenos directo por WhatsApp.
               </p>
             </div>
 
@@ -318,41 +302,41 @@
               <div class="info-item">
                 <span class="info-item__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
-                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
-                    <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
+                    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
+                    <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
                   </svg>
                 </span>
                 <div>
-                  <h3 class="info-item__label">Dirección</h3>
-                  <p class="info-item__value" data-config="address-full">Calle 10 # 20-30, Barrio Centro, Bogotá</p>
+                  <h3 class="info-item__label">Origen</h3>
+                  <p class="info-item__value" data-config="address-full">Tunja, Boyacá · Tienda digital con envíos a toda Colombia</p>
                 </div>
               </div>
 
               <div class="info-item">
                 <span class="info-item__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
-                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 7v5l3.2 2" />
+                    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9" />
+                    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 7v5l3.2 2" />
                   </svg>
                 </span>
                 <div>
                   <h3 class="info-item__label">Horario de Atención</h3>
-                  <p class="info-item__value" data-config="schedule-full">Lunes a Sábado de 9:00 a. m. a 7:00 p. m.</p>
+                  <p class="info-item__value" data-config="schedule-full">Atención 24/7 por WhatsApp</p>
                 </div>
               </div>
 
               <div class="info-item">
                 <span class="info-item__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24">
-                    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7v-6z" />
-                    <circle cx="7.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7" />
-                    <circle cx="17.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7" />
+                    <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7v-6z" />
+                    <circle cx="7.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.9" />
+                    <circle cx="17.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.9" />
                   </svg>
                 </span>
                 <div>
-                  <h3 class="info-item__label" data-config="delivery-title">Envíos y Entregas</h3>
+                  <h3 class="info-item__label" data-config="delivery-title">Envíos Nacionales</h3>
                   <p class="info-item__value" data-config="delivery-desc">
-                    Retiro directo en punto físico o envíos seguros a domicilio y a nivel nacional.
+                    Envíos seguros a nivel nacional desde Tunja
                   </p>
                 </div>
               </div>
@@ -367,8 +351,8 @@
                 rel="noopener noreferrer"
               >
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
-                  <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
+                  <circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9" />
                 </svg>
                 <span data-config="location-map-btn">Ver en Google Maps</span>
               </a>
@@ -380,7 +364,10 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span data-config="location-wa-btn">Coordinar visita o pedido</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.13c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.63-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.54-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.08.98.3.15.51.23.58.35.08.13.08.73-.17 1.42z"/>
+                </svg>
+                <span data-config="location-wa-btn">Escribir por WhatsApp</span>
               </a>
             </div>
           </div>
@@ -389,10 +376,10 @@
             <div class="location-map-card__frame" id="location-map-frame"></div>
             <div class="location-map-card__footer">
               <div>
-                <strong data-config="brand-full-name">Tu Negocio Local</strong>
-                <span data-config="address-short">Calle 10 # 20-30 · Bogotá</span>
+                <strong data-config="brand-full-name">Pinos</strong>
+                <span data-config="address-short">Tunja, Boyacá · Colombia</span>
               </div>
-              <span class="status-pill" data-config="schedule-status">Atención presencial y WhatsApp</span>
+              <span class="status-pill" data-config="schedule-status">Atención 24/7 por WhatsApp</span>
             </div>
           </div>
         </div>
@@ -407,24 +394,24 @@
         <div class="footer__brand">
           <a href="#inicio" class="brand brand--footer" data-brand-link aria-label="Volver arriba">
             <span class="brand__logo-frame brand__logo-frame--footer" data-logo-slot="footer">
-              <span class="brand__monogram" aria-hidden="true">TN</span>
+              <img src="img/brand/logo.svg" alt="Logo Pinos" class="brand__logo" />
             </span>
             <span class="brand__text">
-              <span class="brand__name" data-config="brand-name">TU NEGOCIO</span>
-              <span class="brand__tagline" data-config="brand-tagline">Calidad y atención cercana</span>
+              <span class="brand__name" data-config="brand-name">Pinos</span>
+              <span class="brand__tagline" data-config="brand-tagline">Tu estilo, en cada pin.</span>
             </span>
           </a>
           <p class="footer__summary" data-config="brand-description">
-            Negocio local especializado en productos y servicios seleccionados con atención personalizada.
+            Pines coleccionables al detal ($8.000) y al por mayor ($6.000 c/u desde 5 unidades). Desde Tunja con envíos a toda Colombia.
           </p>
         </div>
 
         <div class="footer__col">
           <h3 class="footer__heading">Explorar</h3>
           <ul class="footer__links">
-            <li><a href="#catalogo">Catálogo</a></li>
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="#ubicacion">Ubicación y Horarios</a></li>
+            <li><a href="#catalogo">Catálogo de Pines</a></li>
+            <li><a href="#nosotros">Precios al por Mayor</a></li>
+            <li><a href="#ubicacion">Envíos y Atención</a></li>
             <li>
               <a
                 href="#"
@@ -439,17 +426,17 @@
         </div>
 
         <div class="footer__col">
-          <h3 class="footer__heading" id="footer-contact-heading">Contacto y Redes</h3>
-          <p class="footer__contact-line" data-config="address-full">Calle 10 # 20-30, Barrio Centro, Bogotá</p>
-          <p class="footer__contact-line" data-config="schedule-short">Lun – Sáb · 9:00 a. m. – 7:00 p. m.</p>
+          <h3 class="footer__heading" id="footer-contact-heading">Contacto</h3>
+          <p class="footer__contact-line" data-config="address-full">Tunja, Boyacá · Tienda digital con envíos a toda Colombia</p>
+          <p class="footer__contact-line" data-config="schedule-short">Atención 24/7 por WhatsApp</p>
           <p class="footer__contact-line">
             WhatsApp:
-            <a href="#" data-wa-general data-wa-display target="_blank" rel="noopener noreferrer">+57 300 000 0000</a>
+            <a href="#" data-wa-general data-wa-display target="_blank" rel="noopener noreferrer">+57 317 810 3152</a>
           </p>
 
           <div id="footer-social-block">
             <p class="footer__social-label">
-              Encuéntranos como <strong data-config="social-handle">@tunegociolocal</strong>:
+              Encuéntranos como <strong data-config="social-handle">@pinos</strong>:
             </p>
             <div class="social-list">
               <a href="#" class="social-link" data-social="instagram" target="_blank" rel="noopener noreferrer">
@@ -489,10 +476,10 @@
       <div class="footer__bottom">
         <p>
           © <span id="current-year"></span>
-          <span data-config="brand-full-name">Tu Negocio Local</span> ·
-          <span data-config="brand-city">Bogotá, Colombia</span>. Todos los derechos reservados.
+          <span data-config="brand-full-name">Pinos</span> ·
+          <span data-config="brand-city">Tunja, Boyacá</span>. Todos los derechos reservados.
         </p>
-        <p data-config="footer-note">Atención personalizada · Calidad garantizada.</p>
+        <p data-config="footer-note">Detal y mayoreo · Envíos seguros desde Tunja a toda Colombia.</p>
       </div>
     </div>
   </footer>
@@ -503,12 +490,72 @@
     <div class="modal__dialog">
       <button type="button" class="modal__close" data-modal-close aria-label="Cerrar detalle">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
       <div class="modal__body" id="modal-body"></div>
     </div>
   </div>
+
+  <!-- ================= DRAWER DEL CARRITO ================= -->
+  <div class="cart-drawer" id="cart-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="cart-drawer__backdrop" data-cart-close></div>
+    <aside class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <div class="cart-drawer__title-group">
+          <span class="cart-drawer__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12zM6 6 5 3H2m7 17a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+            </svg>
+          </span>
+          <div>
+            <h2 class="cart-drawer__title" id="cart-drawer-title">Tu Carrito</h2>
+            <p class="cart-drawer__subtitle" id="cart-drawer-subtitle">0 pines seleccionados</p>
+          </div>
+        </div>
+        <button type="button" class="cart-drawer__close" data-cart-close aria-label="Cerrar carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra / estado inteligente de mayoreo -->
+      <div class="cart-drawer__wholesale" id="cart-wholesale-box"></div>
+
+      <!-- Lista de productos del carrito -->
+      <div class="cart-drawer__items" id="cart-items-list"></div>
+
+      <!-- Resumen y checkout por WhatsApp -->
+      <div class="cart-drawer__footer" id="cart-drawer-footer"></div>
+    </aside>
+  </div>
+
+  <!-- ================= TOAST DE CONFIRMACIÓN ================= -->
+  <div class="cart-toast" id="cart-toast" role="status" aria-live="polite" hidden>
+    <span class="cart-toast__text" id="cart-toast-text">Pin agregado al carrito</span>
+    <button type="button" class="cart-toast__btn" data-open-cart>Ver carrito</button>
+  </div>
+
+  <!-- ================= BOTÓN FLOTANTE DE CARRITO (MÓVIL) ================= -->
+  <button
+    type="button"
+    class="cart-float"
+    id="cart-float-btn"
+    data-open-cart
+    aria-label="Abrir carrito de compras"
+  >
+    <span class="cart-float__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 6h15l-1.5 9h-12zM6 6 5 3H2m7 17a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+      </svg>
+    </span>
+    <span class="cart-float__info">
+      <span class="cart-float__label" id="cart-float-label">Carrito</span>
+      <strong class="cart-float__total" id="cart-float-total">$0</strong>
+    </span>
+    <span class="cart-badge cart-badge--float" data-cart-count>0</span>
+  </button>
 
   <!-- ================= BOTÓN FLOTANTE DE WHATSAPP ================= -->
   <a
@@ -519,7 +566,7 @@
     rel="noopener noreferrer"
     aria-label="Escribir por WhatsApp"
   >
-    <span class="wa-float__tooltip" data-config="wa-float-tooltip">¿Te asesoramos?</span>
+    <span class="wa-float__tooltip" data-config="wa-float-tooltip">¿Pedidos o dudas?</span>
     <span class="wa-float__circle">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.13c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.42-5.21-4.63-.15-.21-1.24-1.65-1.24-3.15 0-1.5.78-2.24 1.06-2.54.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.54-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.37 2.46 1.52.3.15.48.13.66-.08.18-.2.76-.89.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.83 2.08.98.3.15.51.23.58.35.08.13.08.73-.17 1.42z"/>

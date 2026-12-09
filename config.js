@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * CONFIGURACIÓN CENTRAL DEL NEGOCIO — PLANTILLA BASE DE AGENCIA
+ * CONFIGURACIÓN CENTRAL DEL NEGOCIO — PINOS
  * ============================================================================
  * Edita únicamente este archivo (junto con las variables de `:root` en
- * `styles.css` y el catálogo en `productos.js`) para adaptar el sitio a un
- * nuevo cliente local.
+ * `styles.css` y el catálogo en `productos.js`) para actualizar textos,
+ * precios de mayoreo, WhatsApp, horarios o canales de contacto.
  *
  * IMPORTANTE PARA SEO / WHATSAPP:
  * Actualiza también las etiquetas `<title>`, `description` y Open Graph (`og:*`)
@@ -16,150 +16,152 @@ const CONFIG_NEGOCIO = {
   // --------------------------------------------------------------------------
   // 1. IDENTIDAD PRINCIPAL
   // --------------------------------------------------------------------------
-  nombre: "Tu Negocio Local",
-  nombreCorto: "TU NEGOCIO", // Texto principal junto al logo en navbar/footer
-  eslogan: "Calidad y atención cercana", // Subtítulo corto bajo el nombre
+  nombre: "Pinos",
+  nombreCorto: "Pinos",
+  eslogan: "Tu estilo, en cada pin.",
   descripcionCorta:
-    "Negocio local especializado en productos y servicios seleccionados con atención personalizada, calidad garantizada y entregas ágiles.",
-  ciudad: "Bogotá, Colombia",
-  piePaginaNota: "Atención personalizada · Calidad garantizada.",
+    "Pines coleccionables al detal ($8.000) y al por mayor ($6.000 c/u desde 5 unidades). Desde Tunja con envíos a toda Colombia.",
+  ciudad: "Tunja, Boyacá",
+  piePaginaNota: "Detal y mayoreo · Envíos seguros desde Tunja a toda Colombia.",
 
   // --------------------------------------------------------------------------
   // 2. LOGOS E IMÁGENES DE MARCA (carpeta img/brand/)
   // --------------------------------------------------------------------------
-  // Deja el valor vacío ("") mientras no exista el archivo para mostrar el
-  // monograma automático o la ilustración vectorial sin errores 404.
   logos: {
-    principal: "", // Ej: "img/brand/logo.webp" o "img/brand/logo.svg"
-    claro: "",     // Opcional para fondo oscuro del footer. Ej: "img/brand/logo-claro.webp"
-    favicon: "",   // Ej: "img/brand/favicon.png" o "img/brand/logo.svg"
-    heroImagen: "", // Opcional: foto destacada del Hero. Ej: "img/brand/hero-portada.webp"
+    principal: "img/brand/logo.svg",
+    claro: "img/brand/logo.svg",
+    favicon: "img/brand/logo.svg",
+    heroImagen: "",
   },
 
   // --------------------------------------------------------------------------
-  // 3. WHATSAPP (SIN SÍMBOLOS NI ESPACIOS)
+  // 3. REGLAS DE MAYOREO (CONTROL CENTRALIZADO DEL CARRITO)
+  // --------------------------------------------------------------------------
+  mayoreo: {
+    activo: true,
+    minimoUnidades: 5,
+    precioDetal: 8000,
+    precioMayoreo: 6000,
+  },
+
+  // --------------------------------------------------------------------------
+  // 4. WHATSAPP (SIN SÍMBOLOS NI ESPACIOS)
   // --------------------------------------------------------------------------
   whatsapp: {
-    numero: "573000000000", // Código de país + número sin "+" ni espacios (ej. 573000000000)
+    numero: "573178103152",
     mensajeGeneral:
-      "Hola, me gustaría recibir asesoría y conocer más información sobre sus productos y servicios.",
+      "Hola, vi su página web y me interesaría ser tu cliente",
     prefijoProducto:
-      "Hola, estoy interesado(a) en cotizar", // Se completa automáticamente con nombre y referencia
+      "Hola Pinos, me interesa el pin",
     sufijoProducto:
-      "¿Me podrían compartir disponibilidad, precio y opciones de entrega?",
-    textoFlotante: "¿Te asesoramos?",
+      "¿Me confirmas disponibilidad y opciones de envío?",
+    textoFlotante: "¿Pedidos o dudas?",
     etiquetaBotonNav: "WhatsApp",
-    etiquetaBotonHero: "Escribir por WhatsApp",
+    etiquetaBotonHero: "Hablar por WhatsApp",
   },
 
   // --------------------------------------------------------------------------
-  // 4. DIRECCIÓN, HORARIOS Y ENTREGAS
+  // 5. DIRECCIÓN, HORARIOS Y ENTREGAS
   // --------------------------------------------------------------------------
   direccion: {
-    completa: "Calle 10 # 20-30, Barrio Centro, Bogotá",
-    corta: "Calle 10 # 20-30 · Bogotá",
+    completa: "Tunja, Boyacá · Tienda digital con envíos a toda Colombia",
+    corta: "Tunja, Boyacá · Colombia",
   },
   horarios: {
-    completo: "Lunes a Sábado de 9:00 a. m. a 7:00 p. m.",
-    corto: "Lun – Sáb · 9:00 a. m. – 7:00 p. m.",
-    etiquetaEstado: "Atención presencial y WhatsApp",
+    completo: "Atención 24/7 por WhatsApp",
+    corto: "Atención 24/7 por WhatsApp",
+    etiquetaEstado: "Atención 24/7 por WhatsApp",
   },
   entregas: {
-    titulo: "Envíos y Entregas",
-    descripcion:
-      "Retiro directo en punto físico o envíos seguros a domicilio y a nivel nacional. Consulta costos y tiempos por WhatsApp.",
+    titulo: "Envíos Nacionales",
+    descripcion: "Envíos seguros a nivel nacional desde Tunja",
     notaModal:
-      "Consulta disponibilidad inmediata, tiempos de entrega y cobertura de envíos directamente por WhatsApp.",
+      "Detal $8.000 c/u · Mayoreo desde 5 unidades surtidas a $6.000 c/u. Envíos seguros a nivel nacional desde Tunja.",
   },
 
   // --------------------------------------------------------------------------
-  // 5. GOOGLE MAPS
+  // 6. GOOGLE MAPS (VACÍO = AUTO-OCULTO)
   // --------------------------------------------------------------------------
   googleMaps: {
-    // Enlace que abre la ubicación en Google Maps al hacer clic en el botón
-    url: "https://www.google.com/maps/search/?api=1&query=Bogota+Colombia",
-    // URL para incrustar en el <iframe> (puedes usar el enlace "Insertar un mapa" de Google Maps)
-    embedUrl:
-      "https://maps.google.com/maps?q=Bogota,+Colombia&t=&z=13&ie=UTF8&iwloc=&output=embed",
+    url: "",
+    embedUrl: "",
   },
 
   // --------------------------------------------------------------------------
-  // 6. REDES SOCIALES
+  // 7. REDES SOCIALES (VACÍAS = AUTO-OCULTAS)
   // --------------------------------------------------------------------------
-  // Deja una red vacía ("") si el negocio no la usa: el botón se ocultará
-  // automáticamente del pie de página.
   redesSociales: {
-    nombreVisible: "@tunegociolocal",
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    tiktok: "https://www.tiktok.com/",
+    nombreVisible: "",
+    instagram: "",
+    facebook: "",
+    tiktok: "",
     youtube: "",
   },
 
   // --------------------------------------------------------------------------
-  // 7. CONTENIDO EDITABLE DE SECCIONES (HERO, PROPUESTA, CATÁLOGO, UBICACIÓN)
+  // 8. CONTENIDO EDITABLE DE SECCIONES
   // --------------------------------------------------------------------------
   hero: {
-    eyebrow: "Bogotá, Colombia · Atención personalizada",
-    titulo: "Soluciones y productos locales pensados para ti.",
+    eyebrow: "Tunja, Boyacá · Envíos a toda Colombia",
+    titulo: "Tu estilo, en cada pin coleccionable.",
     subtitulo:
-      "Descubre nuestro catálogo actualizado, conoce nuestra propuesta y cotiza en segundos directamente por WhatsApp.",
-    botonPrimario: "Explorar Catálogo",
-    insigniaEtiqueta: "Destacado del mes",
-    insigniaTitulo: "Calidad local · Atención directa",
+      "Personaliza tus chaquetas, morrales y gorras con pines metálicos esmaltados. Lleva desde 1 unidad a $8.000 o arma tu combo surtido de 5 o más a $6.000 c/u.",
+    botonPrimario: "Ver Pines",
+    insigniaEtiqueta: "Descuento automático",
+    insigniaTitulo: "5+ pines surtidos a $6.000 c/u",
     estadisticas: [
-      { etiqueta: "Experiencia", valor: "+10 años" },
-      { etiqueta: "Calidad", valor: "Garantizada" },
-      { etiqueta: "Cobertura", valor: "Local y nacional" },
+      { etiqueta: "Precio Detal", valor: "$8.000 c/u" },
+      { etiqueta: "Mayoreo (5+ uds)", valor: "$6.000 c/u" },
+      { etiqueta: "Cobertura", valor: "Toda Colombia" },
     ],
   },
 
   propuestaValor: {
-    eyebrow: "Por qué elegirnos",
-    titulo: "Compromiso real en cada producto y servicio",
+    eyebrow: "Por qué elegir Pinos",
+    titulo: "Pines con flow para coleccionar o emprender",
     descripcion:
-      "Combinamos atención cercana, materiales confiables y procesos claros para ofrecerte una experiencia sin complicaciones.",
+      "Diseños nítidos en metal esmaltado, descuento mayorista automático en tu carrito y atención directa 24/7 por WhatsApp.",
     pilares: [
       {
-        icono: "calidad", // Opciones: "calidad", "trayectoria", "envio", "atencion"
-        titulo: "Calidad Seleccionada",
+        icono: "calidad",
+        titulo: "Acabado Metálico Esmaltado",
         texto:
-          "Trabajamos con estándares claros y cuidamos cada detalle para entregar productos confiables y duraderos.",
+          "Colores vivos, líneas definidas y broche seguro para lucir en denim, morrales, cartucheras o gorras sin perder brillo.",
       },
       {
         icono: "trayectoria",
-        titulo: "Atención Personalizada",
+        titulo: "Mayoreo Desde 5 Unidades",
         texto:
-          "Te asesoramos directamente por WhatsApp o en nuestro punto físico para elegir exactamente lo que necesitas.",
+          "Combina los diseños que quieras en tu carrito: al completar 5 pines, todos bajan automáticamente de $8.000 a $6.000 c/u.",
       },
       {
         icono: "envio",
-        titulo: "Entregas Confiables",
+        titulo: "Envíos Desde Tunja a Todo el País",
         texto:
-          "Coordinamos retiro en tienda o despachos seguros a tu dirección con seguimiento claro en todo momento.",
+          "Despachamos tu pedido protegido a cualquier ciudad de Colombia y te acompañamos 24/7 por WhatsApp.",
       },
     ],
   },
 
   catalogo: {
-    eyebrow: "Catálogo Digital",
-    titulo: "Nuestros Productos y Servicios",
+    eyebrow: "Catálogo Pinos",
+    titulo: "Explora Nuestros Pines",
     descripcion:
-      "Explora las referencias disponibles por categoría. Toca cualquier tarjeta para ver su ficha completa o cotizar por WhatsApp.",
-    etiquetaSingular: "producto",
-    etiquetaPlural: "productos",
-    etiquetaVariante: "Color", // Personalizable por cliente: "Acabado", "Diseño", "Talla", "Estilo", etc.
+      "Mezcla tus diseños favoritos en el carrito. El precio mayorista de $6.000 c/u se activa solo al sumar 5 unidades.",
+    etiquetaSingular: "pin",
+    etiquetaPlural: "pines",
+    etiquetaVariante: "Diseño",
     textoConsultarPrecio: "Consultar precio",
     textoVacio:
-      "Aún no hay elementos registrados en esta categoría. Escríbenos por WhatsApp para recibir asesoría personalizada.",
+      "Aún no hay pines registrados en esta categoría. Escríbenos por WhatsApp para conocer los próximos lanzamientos.",
   },
 
   ubicacion: {
-    eyebrow: "Visítanos o contáctanos",
-    titulo: "Ubicación y Horarios",
+    eyebrow: "Pedidos y cobertura",
+    titulo: "Envíos y Atención 24/7",
     descripcion:
-      "Encuéntranos en nuestro punto de atención o escríbenos para coordinar tu pedido sin salir de casa.",
+      "Atendemos pedidos al detal y al por mayor desde Tunja hacia toda Colombia. Arma tu carrito o escríbenos directo por WhatsApp.",
     botonMapa: "Ver en Google Maps",
-    botonWhatsapp: "Coordinar visita o pedido",
+    botonWhatsapp: "Escribir por WhatsApp",
   },
 };

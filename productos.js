@@ -1,134 +1,128 @@
 /**
  * ============================================================================
- * CATÁLOGO DE PRODUCTOS / SERVICIOS — PLANTILLA BASE DE AGENCIA
+ * CATÁLOGO DE PRODUCTOS — PINOS
  * ============================================================================
  *
- * CÓMO AGREGAR NUEVOS PRODUCTOS:
- * 1. Crea una subcarpeta dentro de `img/` con el nombre base del producto en
- *    minúsculas y sin espacios (ej. `img/producto-destacado/`).
- * 2. Copia allí una o varias fotos (`1.jpg`, `2.jpg`, ...) y ejecuta
+ * CÓMO AGREGAR NUEVOS PINES:
+ * 1. Crea una subcarpeta dentro de `img/` con el nombre base en minúsculas y
+ *    guiones (ej. `img/pines-anime/`).
+ * 2. Copia allí las fotos (`.jpg`, `.jpeg`, `.png`) y ejecuta
  *    `python optimizar_imagenes.py` desde la raíz para convertirlas a `.webp`
  *    (máx. 1200px de ancho, calidad 82) y eliminar los originales pesados.
- * 3. Agrega el objeto en `PRODUCTOS` con `imagenes: ["img/carpeta/1.webp", ...]`.
- *    (Se mantiene compatibilidad retroactiva si algún ítem antiguo usa `imagen: "..."`.)
+ * 3. Agrega cada pin en `PRODUCTOS` con `precio: 8000` (el descuento mayorista
+ *    desde 5 unidades se calcula automáticamente según `CONFIG_NEGOCIO.mayoreo`).
  *
  * ESTRUCTURA DE CADA ELEMENTO EN `PRODUCTOS`:
  * - id               (number)  Identificador único numérico (1, 2, 3, ...).
- * - referencia       (string)  Código SKU o referencia interna (ej. "PROD-001").
- * - nombre           (string)  Nombre visible del producto o servicio.
- * - categoria        (string)  Categoría para agrupar. Los botones de filtro del
- *                              catálogo se generan automáticamente con las
- *                              categorías presentes en este arreglo.
- * - especificaciones (object)  Pares clave-valor adaptables a cualquier rubro
- *                              (ej. Material, Presentación, Medidas, Garantía).
- *                              En la tarjeta se muestran los 2 primeros; en el
- *                              modal se muestran todos.
- * - precio           (string|number|null)
- *                              Opcional. Si es `null`, `0` o `""`, la web muestra
- *                              automáticamente "Consultar precio" y cambia el
- *                              botón de WhatsApp a "Cotizar por WhatsApp".
- *                              Si indicas un precio (ej. "$85.000 COP" o 85000),
- *                              se muestra directamente en la tarjeta y el modal.
- * - destacado        (string)  Opcional. Etiqueta superior (ej. "Más vendido",
- *                              "Nuevo", "Bajo pedido"). Déjalo "" si no aplica.
- * - descripcion      (string)  Descripción breve (2-3 líneas recomendadas).
- * - imagenes         (array)   Lista de rutas `.webp` dentro de `img/<carpeta>/`
- *                              (ej. ["img/producto-destacado/1.webp", "img/producto-destacado/2.webp"]).
- *                              Si tiene más de 1 foto, activa el contador `1/N` en
- *                              la tarjeta y la galería con flechas, miniaturas y
- *                              swipe en el modal. Si está vacío (`[]`), muestra un
- *                              respaldo SVG limpio sin errores.
- * - variantes        (array)   Opcional. Variantes de color/acabado/diseño del producto:
- *                              [{ nombre: "Rojo", hex: "#B91C1C", imagenes: ["img/producto/rojo/1.webp"] }, ...].
- *                              Con 2 o más variantes activa swatches clicables en tarjeta y modal,
- *                              sincroniza la galería, añade `<etiquetaVariante>: <nombre>` en
- *                              WhatsApp y permite buscar por nombre de variante.
- * - encuadre         (string)  Opcional. Posición CSS del recorte (`object-position`),
- *                              por ejemplo "center 50%" o "center top".
- * - ajuste           (string)  Opcional. Usa "cover" (por defecto) o "contain"
- *                              para fotos verticales altas que no deben recortarse.
- * - placeholderTipo  (string)  Ilustración de respaldo mientras no haya foto:
- *                              "producto" | "paquete" | "servicio" | "estrella".
+ * - referencia       (string)  Código correlativo (ej. "PIN-001").
+ * - nombre           (string)  Nombre comercial llamativo del pin.
+ * - categoria        (string)  Categoría para agrupar (los filtros se generan solos).
+ * - especificaciones (object)  Material, Tamaño aproximado, Modalidad, etc.
+ * - precio           (number)  Precio al detal en COP (ej. 8000).
+ * - destacado        (string)  Opcional. Etiqueta superior ("Más vendido", "Nuevo", etc.).
+ * - descripcion      (string)  Descripción breve y juvenil.
+ * - imagenes         (array)   Lista de rutas `.webp` exactas dentro de `img/`.
+ * - variantes        (array)   Opcional. [{ nombre, hex, imagenes }, ...] para
+ *                              pines con subcarpetas internas de color/diseño.
+ * - encuadre         (string)  Posición CSS (`object-position`).
+ * - ajuste           (string)  "contain" recomendado para pines troquelados.
+ * - placeholderTipo  (string)  "producto" | "paquete" | "servicio" | "estrella".
  */
 
 const PRODUCTOS = [
   {
     id: 1,
-    referencia: "PROD-001",
-    nombre: "Producto Destacado de Ejemplo",
-    categoria: "Destacados",
+    referencia: "PIN-001",
+    nombre: "Snoopy Clásico Caminando",
+    categoria: "Pop & Cultura",
     especificaciones: {
-      Presentación: "Estándar / Personalizable",
-      Disponibilidad: "Entrega inmediata",
-      Garantía: "Directa con el negocio",
+      Material: "Metal esmaltado con broche mariposa",
+      "Tamaño aproximado": "3.0 × 2.4 cm",
+      Modalidad: "Detal y Mayoreo",
     },
-    precio: "$85.000 COP",
+    precio: 8000,
     destacado: "Más vendido",
     descripcion:
-      "Descripción clara y breve del producto principal. Destaca sus beneficios, calidad de fabricación y por qué es la opción favorita de tus clientes.",
-    imagenes: [
-      "img/producto-destacado/1.webp",
-      "img/producto-destacado/2.webp",
-    ],
+      "El Snoopy de toda la vida en pose clásica de perfil con su icónico collar rojo. Minimalista, brillante y perfecto para combinar en chaquetas de jean o morrales.",
+    imagenes: ["img/pines-Snoopy/pin-01.webp"],
     encuadre: "center 50%",
-    ajuste: "cover",
-    placeholderTipo: "producto",
+    ajuste: "contain",
+    placeholderTipo: "estrella",
   },
   {
     id: 2,
-    referencia: "PROD-002",
-    nombre: "Edición Especial bajo Pedido",
-    categoria: "Destacados",
+    referencia: "PIN-002",
+    nombre: "Snoopy Aviador Lector",
+    categoria: "Coleccionables",
     especificaciones: {
-      Presentación: "A medida según requerimiento",
-      "Tiempo de entrega": "3 a 5 días hábiles",
-      Acabado: "Premium seleccionado",
+      Material: "Metal esmaltado con broche mariposa",
+      "Tamaño aproximado": "3.0 × 2.7 cm",
+      Modalidad: "Detal y Mayoreo",
     },
-    precio: null, // null o 0 = muestra "Consultar precio" y botón "Cotizar por WhatsApp"
-    destacado: "Bajo pedido",
+    precio: 8000,
+    destacado: "Favorito",
     descripcion:
-      "Referencia pensada para trabajos personalizados o cotizaciones a medida. Ideal cuando el precio depende de dimensiones, cantidad o acabados.",
-    imagenes: [], // Ejemplo al subir fotos: ["img/edicion-especial/1.webp", "img/edicion-especial/2.webp"]
+      "Snoopy con casco y gafas de aviador turquesa, bufanda roja y sumergido en un buen libro. Un pin con personalidad única para fans de la lectura y la aventura.",
+    imagenes: ["img/pines-Snoopy/pin-02.webp"],
     encuadre: "center 50%",
-    ajuste: "cover",
+    ajuste: "contain",
     placeholderTipo: "estrella",
   },
   {
     id: 3,
-    referencia: "COL-003",
-    nombre: "Combo o Paquete Recomendado",
-    categoria: "Colección Clásica",
+    referencia: "PIN-003",
+    nombre: "Snoopy & Woodstock Abrazo",
+    categoria: "Pop & Cultura",
     especificaciones: {
-      Contenido: "Set completo listo para entregar",
-      Disponibilidad: "En stock",
-      Empaque: "Protegido para envío",
+      Material: "Metal esmaltado con broche mariposa",
+      "Tamaño aproximado": "3.2 × 2.3 cm",
+      Modalidad: "Detal y Mayoreo",
     },
-    precio: "$140.000 COP",
-    destacado: "Nuevo",
+    precio: 8000,
+    destacado: "Top regalo",
     descripcion:
-      "Ejemplo de paquete o referencia clásica del catálogo. Incluye los detalles esenciales para facilitar la decisión de compra y el contacto por WhatsApp.",
-    imagenes: [], // Ejemplo al subir foto: ["img/combo-recomendado/1.webp"]
+      "La dupla más tierna de Peanuts: Snoopy abrazando a su inseparable amigo Woodstock en esmalte amarillo brillante. Ideal para regalar o llevar con tu persona favorita.",
+    imagenes: ["img/pines-Snoopy/pin-03.webp"],
     encuadre: "center 50%",
-    ajuste: "contain", // Útil para fotos verticales altas sin recortes
-    placeholderTipo: "paquete",
+    ajuste: "contain",
+    placeholderTipo: "estrella",
   },
   {
     id: 4,
-    referencia: "SRV-004",
-    nombre: "Servicio o Asesoría Especializada",
-    categoria: "Servicios",
+    referencia: "PIN-004",
+    nombre: "Snoopy Sonrisa Tierna",
+    categoria: "Pop & Cultura",
     especificaciones: {
-      Modalidad: "Presencial o a domicilio",
-      Agenda: "Cita previa por WhatsApp",
-      Cobertura: "Local y alrededores",
+      Material: "Metal esmaltado con broche mariposa",
+      "Tamaño aproximado": "3.0 × 2.3 cm",
+      Modalidad: "Detal y Mayoreo",
     },
-    precio: null, // null o 0 = muestra "Consultar precio" y botón "Cotizar por WhatsApp"
-    destacado: "Atención directa",
+    precio: 8000,
+    destacado: "Nuevo",
     descripcion:
-      "También puedes usar este catálogo para mostrar servicios locales, mantenimientos, reservas o asesorías con botón directo de cotización.",
-    imagenes: [], // Ejemplo al subir foto: ["img/servicio-asesoria/1.webp"]
+      "Sonrisa serena, ojitos cerrados y manitas juntas con su clásico collar rojo. Un toque dulce y lleno de buena vibra para gorras, totas o cartucheras.",
+    imagenes: ["img/pines-Snoopy/pin-04.webp"],
     encuadre: "center 50%",
-    ajuste: "cover",
-    placeholderTipo: "servicio",
+    ajuste: "contain",
+    placeholderTipo: "estrella",
+  },
+  {
+    id: 5,
+    referencia: "PIN-005",
+    nombre: "Snoopy Baile Feliz",
+    categoria: "Coleccionables",
+    especificaciones: {
+      Material: "Metal esmaltado con broche mariposa",
+      "Tamaño aproximado": "3.1 × 2.8 cm",
+      Modalidad: "Detal y Mayoreo",
+    },
+    precio: 8000,
+    destacado: "Nuevo",
+    descripcion:
+      "¡Pura energía positiva! Snoopy saltando de alegría con los brazos abiertos y las orejas al viento. Resalta al instante en cualquier prenda o accesorio.",
+    imagenes: ["img/pines-Snoopy/pin-05.webp"],
+    encuadre: "center 50%",
+    ajuste: "contain",
+    placeholderTipo: "estrella",
   },
 ];
