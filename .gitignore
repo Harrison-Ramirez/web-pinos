@@ -1,0 +1,4 @@
+.netlify/
+inventario_base.csv
+__pycache__/
+*.pyc
